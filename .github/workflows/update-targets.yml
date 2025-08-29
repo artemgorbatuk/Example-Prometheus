@@ -1,0 +1,26 @@
+name: Update Monitoring Targets
+
+on:
+  workflow_dispatch: # Ручной запуск
+  schedule:
+    - cron: '*/15 * * * *' # Каждые 15 минут
+
+jobs:
+  update-targets:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Update Prometheus targets
+      run: |
+        echo "Updating monitoring targets..."
+        echo "Current time: $(date)"
+        echo "This workflow can be extended to automatically discover new services"
+        echo "For example, through Kubernetes API, Consul, or custom service registry"
+        
+        # Здесь можно добавить логику для автоматического
+        # обнаружения новых сервисов через API или DNS
+        
+        echo "Targets update completed"

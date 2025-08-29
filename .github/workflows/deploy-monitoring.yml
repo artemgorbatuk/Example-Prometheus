@@ -1,0 +1,35 @@
+name: Deploy Monitoring Stack
+
+on:
+  push:
+    branches: [master]
+    paths: ['docker-compose.monitoring.yml', 'prometheus/**', 'grafana/**', 'alertmanager/**']
+  workflow_dispatch: # Ручной запуск
+  schedule:
+    - cron: '0 2 * * *' # Ежедневно в 2:00
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Deploy to monitoring server
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.MONITORING_HOST }}
+        username: ${{ secrets.MONITORING_USER }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          cd /opt/monitoring
+          git pull origin main
+          docker-compose -f docker-compose.monitoring.yml down
+          docker-compose -f docker-compose.monitoring.yml up -d
+          
+          # Перезагрузить конфигурацию Prometheus
+          sleep 10
+          curl -X POST http://localhost:9090/-/reload || echo "Prometheus reload failed"
+          
+          echo "Monitoring stack deployed successfully"

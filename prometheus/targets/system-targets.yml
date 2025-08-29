@@ -1,0 +1,11 @@
+- targets:
+  - 'localhost:9090'
+  labels:
+    job: 'prometheus'
+    instance: 'monitoring-server'
+
+- targets:
+  - 'localhost:9100'
+  labels:
+    job: 'node-exporter'
+    instance: 'monitoring-server'

@@ -1,0 +1,24 @@
+- targets:
+  - 'app1.company.com:5000'
+  - 'app2.company.com:5000'
+  - 'app3.company.com:5000'
+  labels:
+    job: 'dotnet-apps'
+    environment: 'production'
+    team: 'backend'
+
+- targets:
+  - 'api.company.com:3000'
+  - 'web.company.com:8080'
+  labels:
+    job: 'web-apps'
+    environment: 'production'
+    team: 'frontend'
+
+- targets:
+  - 'database.company.com:5432'
+  - 'cache.company.com:6379'
+  labels:
+    job: 'infrastructure'
+    environment: 'production'
+    team: 'devops'
