@@ -1,16 +1,23 @@
-global:
-  scrape_interval: 15s
-  evaluation_interval: 15s
+# Основная конфигурация Prometheus
+# Для получения статистики приложений - настройте экспорт метрик в вашем приложении
+# Подробности в README.md раздел "Настройка приложений для мониторинга"
 
+global:
+  scrape_interval: 15s      # Интервал сбора метрик
+  evaluation_interval: 15s  # Интервал оценки правил алертов
+
+# Файлы с правилами алертов
 rule_files:
   - "rules/*.yml"
 
+# Конфигурация AlertManager для отправки алертов
 alerting:
   alertmanagers:
     - static_configs:
         - targets:
           - alertmanager:9093
 
+# Конфигурация targets для сбора метрик
 scrape_configs:
   # Prometheus сам себя
   - job_name: 'prometheus'
@@ -23,6 +30,7 @@ scrape_configs:
       - targets: ['node-exporter:9100']
 
   # Приложения - импортируем из отдельных файлов
+  # ВАЖНО: Для получения статистики настройте экспорт метрик в вашем приложении
   - job_name: 'applications'
     metrics_path: '/metrics'
     file_sd_configs:
@@ -30,6 +38,7 @@ scrape_configs:
         - 'targets/app-targets.yml'
         refresh_interval: 30s
 
+  # Системные targets (дополнительные серверы)
   - job_name: 'system'
     metrics_path: '/metrics'
     file_sd_configs:

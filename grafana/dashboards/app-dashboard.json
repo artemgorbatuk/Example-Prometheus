@@ -2,6 +2,7 @@
   "dashboard": {
     "id": null,
     "title": "Applications Overview",
+    "description": "Дашборд для мониторинга приложений. Для получения данных настройте экспорт метрик в приложениях.",
     "tags": ["applications"],
     "style": "dark",
     "timezone": "browser",

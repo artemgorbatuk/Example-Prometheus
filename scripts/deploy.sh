@@ -1,6 +1,8 @@
 #!/bin/bash
 
 # Скрипт для деплоя стека мониторинга
+# Запускает все сервисы мониторинга: Prometheus, Grafana, AlertManager, Node Exporter
+# Для получения статистики приложений настройте экспорт метрик в ваших приложениях
 set -e
 
 echo "🚀 Starting monitoring stack deployment..."

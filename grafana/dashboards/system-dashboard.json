@@ -2,6 +2,7 @@
   "dashboard": {
     "id": null,
     "title": "System Overview",
+    "description": "Дашборд для мониторинга системных ресурсов сервера (CPU, память, диск).",
     "tags": ["system"],
     "style": "dark",
     "timezone": "browser",

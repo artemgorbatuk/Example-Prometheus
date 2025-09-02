@@ -1,3 +1,6 @@
+# Автоматическая настройка источника данных Prometheus в Grafana
+# Подключает Grafana к Prometheus для получения метрик
+
 apiVersion: 1
 
 datasources:

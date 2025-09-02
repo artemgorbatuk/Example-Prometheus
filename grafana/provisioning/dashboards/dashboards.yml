@@ -1,3 +1,6 @@
+# Автоматическая загрузка дашбордов в Grafana
+# Дашборды из папки grafana/dashboards/ загружаются автоматически
+
 apiVersion: 1
 
 providers:

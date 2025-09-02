@@ -1,6 +1,13 @@
+# Docker Compose конфигурация для стека мониторинга
+# Содержит: Prometheus, Grafana, AlertManager, Node Exporter
+# Для получения статистики приложений - настройте экспорт метрик в вашем приложении
+# Подробности в README.md раздел "Настройка приложений для мониторинга"
+
 name: monitoring-stack
 
 services:
+  # Prometheus - сбор и хранение метрик
+  # Доступен на http://localhost:9090
   prometheus:
     image: prom/prometheus:latest
     ports: ["9090:9090"]
@@ -16,6 +23,8 @@ services:
     networks:
       - monitoring-network
 
+  # Grafana - визуализация метрик и дашборды
+  # Доступен на http://localhost:3000 (admin/admin)
   grafana:
     image: grafana/grafana:latest
     ports: ["3000:3000"]
@@ -29,6 +38,8 @@ services:
     networks:
       - monitoring-network
 
+  # AlertManager - управление алертами и уведомлениями
+  # Доступен на http://localhost:9093
   alertmanager:
     image: prom/alertmanager:latest
     ports: ["9093:9093"]
@@ -38,6 +49,8 @@ services:
     networks:
       - monitoring-network
 
+  # Node Exporter - системные метрики сервера (CPU, память, диск)
+  # Доступен на http://localhost:9100
   node-exporter:
     image: prom/node-exporter:latest
     ports: ["9100:9100"]

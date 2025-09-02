@@ -1,3 +1,6 @@
+# Правила алертов для системных метрик
+# Работает автоматически с Node Exporter
+
 groups:
   - name: system_alerts
     rules:

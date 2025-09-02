@@ -1,4 +1,6 @@
 # PowerShell скрипт для деплоя стека мониторинга
+# Запускает все сервисы мониторинга: Prometheus, Grafana, AlertManager, Node Exporter
+# Для получения статистики приложений настройте экспорт метрик в ваших приложениях
 
 Write-Host "🚀 Starting monitoring stack deployment..." -ForegroundColor Green
 

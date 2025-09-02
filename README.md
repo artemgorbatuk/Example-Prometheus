@@ -55,7 +55,53 @@ docker-compose -f docker-compose.monitoring.yml up -d
 
 ## ⚙️ Конфигурация
 
-### Добавление нового приложения
+### Настройка приложений для мониторинга
+
+**ВАЖНО!** Для получения статистики по приложениям необходимо выполнить следующие шаги:
+
+#### 1. Настройка метрик в приложении
+
+Ваше приложение должно экспортировать метрики в формате Prometheus:
+
+**Для .NET приложений:**
+```csharp
+// Установите пакет: dotnet add package prometheus-net.AspNetCore
+// В Program.cs или Startup.cs:
+using Prometheus;
+
+// Добавьте middleware для сбора HTTP метрик
+app.UseHttpMetrics();
+
+// Добавьте endpoint для метрик
+app.MapMetrics("/metrics");
+```
+
+**Для Node.js приложений:**
+```javascript
+// Установите пакет: npm install prom-client
+const client = require('prom-client');
+const register = new client.Registry();
+
+// Создайте метрики
+const httpRequestDuration = new client.Histogram({
+  name: 'http_request_duration_seconds',
+  help: 'Duration of HTTP requests in seconds',
+  labelNames: ['method', 'route', 'status_code']
+});
+
+// Добавьте endpoint
+app.get('/metrics', (req, res) => {
+  res.set('Content-Type', register.contentType);
+  res.end(register.metrics());
+});
+```
+
+**Для других языков:**
+- **Python**: `prometheus_client` библиотека
+- **Java**: `micrometer-registry-prometheus`
+- **Go**: `prometheus/client_golang`
+
+#### 2. Добавление нового приложения в мониторинг
 
 1. Отредактируйте `prometheus/targets/app-targets.yml`
 2. Добавьте новый target:
@@ -70,6 +116,17 @@ docker-compose -f docker-compose.monitoring.yml up -d
 
 3. Commit и push изменения
 4. Автоматический деплой через GitHub Actions
+
+#### 3. Проверка работы метрик
+
+После настройки проверьте доступность метрик:
+```bash
+# Проверьте endpoint метрик
+curl http://your-app:port/metrics
+
+# Проверьте в Prometheus UI
+# Откройте http://localhost:9090/targets
+```
 
 ### Настройка алертов
 
